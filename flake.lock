@@ -3,11 +3,11 @@
     "coreelec": {
       "flake": false,
       "locked": {
-        "lastModified": 1794949743,
-        "narHash": "sha256-Q3CuDVU8kt8l5dTTCxh6s4SZrk7Xz7VxDEf+gM7PZmo=",
+        "lastModified": 1795620576,
+        "narHash": "sha256-IOzN5SqZ/Q6IzGM9vhcQb7y+HgLx0kTVaRcOmjZ0uhc=",
         "owner": "CoreELEC",
         "repo": "CoreELEC",
-        "rev": "5d8edbdc13a64717737904dc149a2f568e575abe",
+        "rev": "0bf9759d66868ca0643dada5f617a1f278366f20",
         "type": "github"
       },
       "original": {
