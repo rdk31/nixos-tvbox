@@ -3,11 +3,11 @@
     "coreelec": {
       "flake": false,
       "locked": {
-        "lastModified": 1796143491,
-        "narHash": "sha256-N6Dx40zReT3b3UecMeoiVxS2GxILgWDxgEEW8nPCzYk=",
+        "lastModified": 1796312288,
+        "narHash": "sha256-SJ/gcXbQipC6HHpLYR0dYTamseeLBXQvsbFT0MmGk44=",
         "owner": "CoreELEC",
         "repo": "CoreELEC",
-        "rev": "8838d31cf0d285915d3a92ed704000844d6da9c4",
+        "rev": "742fac2b2a70d34967f2eb673020e5d08a994901",
         "type": "github"
       },
       "original": {
@@ -119,11 +119,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795894162,
-        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
+        "lastModified": 1796302699,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
+        "rev": "5e6d3a698fb8ef0102c91ddddbc9e66fdb7e664e",
         "type": "github"
       },
       "original": {
