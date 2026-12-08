@@ -10,8 +10,6 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      tooling:
+      nix:
         patterns:
-          - "flake-parts"
-          - "git-hooks"
-          - "treefmt-nix"
+          - "*"
