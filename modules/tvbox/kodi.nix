@@ -51,8 +51,14 @@ let
   frontendCases = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (id: launcher: ''
       ${lib.escapeShellArg id})
-        echo "Starting external frontend ${lib.escapeShellArg id}"
-        ${lib.escapeShellArgs launcher.command} || true
+        ${lib.optionalString launcher.moonlightAppPicker ''
+          if [[ -z "$app" ]]; then
+            echo "Missing Moonlight app selection" >&2
+            continue
+          fi
+        ''}
+        echo ${lib.escapeShellArg "Starting external frontend ${id}"}
+        ${lib.escapeShellArgs launcher.command} ${lib.optionalString launcher.moonlightAppPicker ''-app "$app"''} || true
         ;;
     '') frontendCfg.launchers
   );
@@ -82,8 +88,12 @@ let
       video_crop=""
 
       launcher=""
+      app=""
       if [[ -s "$request" ]]; then
-        IFS= read -r launcher < "$request" || true
+        {
+          IFS= read -r launcher || true
+          IFS= read -r app || true
+        } < "$request"
         ${pkgs.coreutils}/bin/rm -f "$request"
       fi
 

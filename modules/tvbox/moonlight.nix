@@ -21,9 +21,9 @@ let
         description = "Sunshine host name or address; null enables automatic discovery.";
       };
       app = lib.mkOption {
-        type = singleLine;
-        default = "Steam";
-        description = "Sunshine application to launch.";
+        type = lib.types.nullOr singleLine;
+        default = null;
+        description = "Sunshine application to launch. By default, Kodi prompts you to choose an app.";
       };
       width = lib.mkOption {
         type = lib.types.ints.positive;
@@ -60,6 +60,7 @@ let
         default = "h265";
         description = "Preferred video codec. Moonlight also offers H.264 when requesting HEVC.";
       };
+      hdr = lib.mkEnableOption "HDR streaming from a compatible host using 10-bit HEVC";
       audioDevice = lib.mkOption {
         type = singleLine;
         default = "sysdefault";
@@ -80,6 +81,12 @@ let
         default = false;
         description = "Ask Sunshine to stop the remote application when the stream ends.";
       };
+      extraConfig = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+        example = "nomouseemulation = true";
+        description = "Additional Moonlight Embedded configuration lines appended to this profile.";
+      };
     };
   };
 
@@ -92,7 +99,8 @@ let
       bitrate = ${toString profile.bitrate}
       packetsize = ${toString profile.packetSize}
       codec = ${profile.codec}
-      app = ${profile.app}
+      hdr = ${lib.boolToString profile.hdr}
+      ${lib.optionalString (profile.app != null) "app = ${profile.app}"}
       platform = aml
       audio = ${profile.audioDevice}
       mapping = ${cfg.package}/share/moonlight/gamecontrollerdb.txt
@@ -100,10 +108,12 @@ let
       quitappafter = ${if profile.quitAppAfter then "true" else "false"}
       keydir = /var/lib/kodi/.cache/moonlight
       ${lib.optionalString (profile.surround != null) "surround = ${profile.surround}"}
+      ${profile.extraConfig}
     '';
 
   launchers = lib.mapAttrs (name: profile: {
     inherit (profile) label;
+    moonlightAppPicker = profile.app == null;
     checkCommand = [
       (lib.getExe cfg.package)
       "list"
@@ -137,7 +147,7 @@ in
     profiles = lib.mkOption {
       type = lib.types.attrsOf profileType;
       default = {
-        steam.label = "Moonlight — Steam";
+        apps.label = "Moonlight — Choose app";
       };
       description = "Moonlight streaming profiles offered in Kodi.";
     };
@@ -164,6 +174,12 @@ in
           builtins.attrValues cfg.profiles
         );
         message = "Moonlight profile packet sizes must be multiples of 16.";
+      }
+      {
+        assertion = lib.all (profile: !profile.hdr || profile.codec != "h264") (
+          builtins.attrValues cfg.profiles
+        );
+        message = "Moonlight HDR profiles require an HEVC-capable codec setting (auto, h265 or hevc).";
       }
     ];
 

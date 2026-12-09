@@ -152,14 +152,16 @@ to match.
 ### Moonlight game streaming
 
 Run Sunshine on your gaming PC. Add this configuration, replacing
-`192.168.1.10` with the PC's IP address and `Steam` with its Sunshine app name:
+`192.168.1.10` with the PC's IP address:
 
 ```nix
 nixos-tvbox.moonlight = {
   enable = true;
-  profiles.steam = {
+  profiles.pc = {
     host = "192.168.1.10";
-    app = "Steam";
+    # app = "Steam"; # Omit to choose an app in Kodi.
+    # hdr = true; # Enable for an HDR-capable host and TV.
+    # extraConfig = "nomouseemulation = true";
   };
 };
 ```
@@ -173,9 +175,9 @@ sudo -u kodi env HOME=/var/lib/kodi \
 
 Enter the PIN in Sunshine and allow **Launch applications** if you use
 per-client permissions. In Kodi, open **Programs → External frontends** and
-select **Moonlight — Steam**. Press Play+Back+LeftShoulder+RightShoulder to
-return to Kodi.
+select **Moonlight**, then choose the app to stream. Press
+Play+Back+LeftShoulder+RightShoulder to return to Kodi.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)

@@ -28,6 +28,7 @@ let
         default = 10;
         description = "Maximum number of seconds allowed for the preflight command.";
       };
+      moonlightAppPicker = lib.mkEnableOption "selecting a Moonlight app from the preflight list in Kodi";
     };
   };
 in
@@ -51,7 +52,12 @@ in
     environment.etc."nixos-tvbox/frontend-launchers.json".text = builtins.toJSON (
       lib.mapAttrsToList (id: launcher: {
         inherit id;
-        inherit (launcher) label checkCommand checkTimeout;
+        inherit (launcher)
+          label
+          checkCommand
+          checkTimeout
+          moonlightAppPicker
+          ;
       }) cfg.launchers
     );
   };
