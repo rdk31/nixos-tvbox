@@ -157,10 +157,24 @@ Run Sunshine on your gaming PC. Add this configuration, replacing
 ```nix
 nixos-tvbox.moonlight = {
   enable = true;
+  # package = nixos-tvbox.packages.aarch64-linux.moonlight-embedded-amlogic;
+
   profiles.pc = {
-    host = "192.168.1.10";
+    host = "192.168.1.10"; # Omit for automatic discovery.
+    # label = "Gaming PC"; # Shown in Kodi. Defaults to "Moonlight".
     # app = "Steam"; # Omit to choose an app in Kodi.
+
+    # width = 1920;
+    # height = 1080;
+    # fps = 60;
+    # bitrate = -1; # Kbps, or -1 for automatic selection.
+    # packetSize = 1392; # Bytes, in multiples of 16.
+    # codec = "h265"; # "auto", "h264", "h265", or "hevc".
     # hdr = true; # Enable for an HDR-capable host and TV.
+
+    # audioDevice = "sysdefault"; # ALSA output device.
+    # surround = "5.1"; # "5.1" or "7.1".
+    # quitAppAfter = true; # Stop the host app when the stream ends.
     # extraConfig = "nomouseemulation = true";
   };
 };
