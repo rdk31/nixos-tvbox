@@ -61,12 +61,15 @@ def main():
         notify("No frontends are configured")
         return
 
-    selected = xbmcgui.Dialog().select(
-        "Launch frontend", [launcher["label"] for launcher in launchers]
-    )
-    if selected < 0:
-        return
-    launcher = launchers[selected]
+    if len(launchers) == 1:
+        launcher = launchers[0]
+    else:
+        selected = xbmcgui.Dialog().select(
+            "Launch frontend", [launcher["label"] for launcher in launchers]
+        )
+        if selected < 0:
+            return
+        launcher = launchers[selected]
     output = preflight(launcher)
     if output is None:
         return

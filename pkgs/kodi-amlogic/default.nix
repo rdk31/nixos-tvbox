@@ -69,6 +69,9 @@ let
         # Mask the bottom strip on H.264 heights that are not divisible by eight,
         # restoring the previous global Amlogic crop when playback ends.
         ./h264-bottom-crop.patch
+        # Add a Moonlight entry to the Estuary home menu, shown only when the
+        # frontend launcher add-on is installed.
+        ./estuary-moonlight-menu.patch
       ];
       # This target disables Kodi's CMake test suite below, so do not run the
       # generic stdenv check phase either.

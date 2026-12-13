@@ -111,8 +111,8 @@ Add the settings you want to the inline configuration above, then rebuild:
 
 - **Jellyfin** — browse and play media from your Jellyfin server.
 - **YouTube** — watch YouTube in Kodi.
-- **External frontends** — launch Moonlight profiles from Kodi; included
-  automatically when Moonlight is enabled.
+- **External frontends** — launch Moonlight profiles from the Moonlight entry
+  in the Kodi home menu; included automatically when Moonlight is enabled.
 
 ```nix
 nixos-tvbox.kodi.jellyfin.enable = true;
@@ -161,7 +161,7 @@ nixos-tvbox.moonlight = {
 
   profiles.pc = {
     host = "192.168.1.10"; # Omit for automatic discovery.
-    # label = "Gaming PC"; # Shown in Kodi. Defaults to "Moonlight".
+    # label = "Gaming PC"; # Shown when choosing between profiles.
     # app = "Steam"; # Omit to choose an app in Kodi.
 
     # width = 1920;
@@ -188,8 +188,9 @@ sudo -u kodi env HOME=/var/lib/kodi \
 ```
 
 Enter the PIN in Sunshine and allow **Launch applications** if you use
-per-client permissions. In Kodi, open **Programs → External frontends** and
-select **Moonlight**, then choose the app to stream. Press
+per-client permissions. In Kodi, select **Moonlight** in the home menu, below
+**TV shows**, then choose the app to stream. If you have several profiles,
+Kodi asks which one to use first. Press
 Play+Back+LeftShoulder+RightShoulder to return to Kodi.
 
 ## License

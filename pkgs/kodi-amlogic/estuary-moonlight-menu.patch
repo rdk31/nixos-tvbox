@@ -1,0 +1,17 @@
+diff --git a/addons/skin.estuary/xml/Home.xml b/addons/skin.estuary/xml/Home.xml
+--- a/addons/skin.estuary/xml/Home.xml
++++ b/addons/skin.estuary/xml/Home.xml
+@@ -1000,6 +1000,13 @@
+ 							<visible>!Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+ 						</item>
+ 						<item>
++							<label>Moonlight</label>
++							<onclick>RunScript(script.tvbox.frontend-launcher)</onclick>
++							<thumb>icons/sidemenu/games.png</thumb>
++							<property name="id">moonlight</property>
++							<visible>System.HasAddon(script.tvbox.frontend-launcher)</visible>
++						</item>
++						<item>
+ 							<label>$LOCALIZE[2]</label>
+ 							<onclick>ActivateWindow(Music,root,return)</onclick>
+ 							<property name="menu_id">$NUMBER[7000]</property>
