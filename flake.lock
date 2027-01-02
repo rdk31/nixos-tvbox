@@ -3,11 +3,11 @@
     "coreelec": {
       "flake": false,
       "locked": {
-        "lastModified": 1798040037,
-        "narHash": "sha256-fyZYV3feBxLkAyoAD3/gzNZod8V89U7aFNH8XedToKU=",
+        "lastModified": 1798570081,
+        "narHash": "sha256-ewf7hCN4MRrJ2l4ZzZCZzLEf/TuyWhG7WGAy818RuZU=",
         "owner": "CoreELEC",
         "repo": "CoreELEC",
-        "rev": "aa1f17933a4782b24e0ea1f3755b24eb0d8ef837",
+        "rev": "b15635074977cf78497f468c0a597f963e9bec46",
         "type": "github"
       },
       "original": {
@@ -74,11 +74,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -119,11 +119,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "lastModified": 1798583734,
+        "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
         "type": "github"
       },
       "original": {
